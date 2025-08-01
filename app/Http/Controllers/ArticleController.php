@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Article;
+use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
+
+class ArticleController extends Controller implements HasMiddleware
+{
+    // Middleware per proteggere la creazione di articoli (autenticazione)
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('auth', only: ['create']),
+        ];
+    }
+
+    // Mostra la form di creazione
+    public function create()
+    {
+        return view('article.create');
+    }
+
+    // Mostra la lista degli articoli
+public function index()
+{
+    $articles = Article::where('is_accepted', true)
+                       ->orderBy('created_at', 'desc')
+                       ->paginate(10);
+
+    return view('article.index', compact('articles'));
+}
+
+    // Mostra un singolo articolo
+    public function show(Article $article)
+    {
+        return view('article.show', compact('article'));
+    }
+
+    // Mostra articoli per categoria
+public function byCategory(Category $category)
+{
+    $articles = $category->articles()
+                        ->where('is_accepted', true)
+                        ->get();
+    
+    return view('article.byCategory', compact('articles', 'category'));
+}
+
+
+
+public function homepage()
+{
+    $articles = Article::where('is_accepted', true)
+                       ->orderBy('created_at', 'desc')
+                       ->take(5)
+                       ->get();
+
+    return view('welcome', compact('articles'));
+}
+
+
+
+}
