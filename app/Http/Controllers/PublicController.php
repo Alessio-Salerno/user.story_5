@@ -15,4 +15,16 @@ class PublicController extends Controller
         // Passa gli articoli alla view 'welcome'
         return view('welcome', compact('articles'));
     }
+
+
+
+
+    public function setLanguage($lang)
+{
+    session()->put('locale', $lang);
+    return redirect()->back();
+}
+
+
+
 }

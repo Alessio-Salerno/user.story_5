@@ -52,8 +52,7 @@
             <select 
                 id="category" 
                 wire:model.defer="category_id" 
-                class="form-control @error('category_id') is-invalid @enderror"
-            >
+                class="form-control @error('category_id') is-invalid @enderror">
                 <option value="" selected disabled>Scegli una categoria</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}">{{ ucfirst($category->name) }}</option>
@@ -61,6 +60,7 @@
             </select>
             @error('category_id')
                 <p class="mt-1 small text-danger">{{ $message }}</p>
+                
             @enderror
         </div>
 
